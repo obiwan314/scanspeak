@@ -3,12 +3,49 @@
   "version": "1.0.0",
   "description": "Letter-scanning communication aid: select letters with the space bar to form words.",
   "main": "main.js",
+  "homepage": "https://github.com/obiwan314/scanspeak",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
   },
   "license": "MIT",
   "author": "William Reichardt",
   "devDependencies": {
-    "electron": "^33.0.0"
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.obiwan314.scanspeak",
+    "productName": "ScanSpeak",
+    "copyright": "Copyright (c) 2026 William Reichardt",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "predict.js",
+      "words.js",
+      "build/icon.ico",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": "x64" },
+        { "target": "portable", "arch": "x64" }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ScanSpeak-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ScanSpeak-${version}-portable.${ext}"
+    }
   }
 }

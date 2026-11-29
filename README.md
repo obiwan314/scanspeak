@@ -4,6 +4,10 @@
 
 ScanSpeak highlights the letters of the alphabet one at a time. When the highlight reaches the letter you want, you press the space bar to choose it. Chosen letters build up into words, and the computer speaks them. If you can press one key reliably, you can use it.
 
+![ScanSpeak in use: the phrase "I NEED HEL" on the word line, four suggested words (HELP, HELD, HELPFUL, HELLO) with the first one highlighted by the scan, and the alphabet below with letters that cannot continue a word dimmed.](docs/screenshot.png)
+
+*Spelling "I NEED HEL" while the scan is running. The scan is on the first suggestion, HELP; letters that cannot continue a known word are dimmed and skipped.*
+
 > ScanSpeak is a prototype. It has not been tested with the people it is meant for, or with any specific switch hardware. It is not a medical device and is not a replacement for a professionally assessed communication system.
 
 ---
@@ -16,7 +20,7 @@ ScanSpeak highlights the letters of the alphabet one at a time. When the highlig
 - You can spell, and want to communicate with letters and words rather than pictures or symbols.
 - You want something simple, free, and private, with nothing to sign up for and no internet connection needed.
 - You want a quick way to try letter-scanning before investing in a dedicated communication device.
-- You are comfortable with, or have someone nearby who can do, a one-time setup that involves a command line (see *Getting started*).
+- You are comfortable downloading and running an unsigned Windows program (see *Download*), or have someone nearby who can do that for you.
 
 **It is probably not a good fit if…**
 
@@ -24,7 +28,7 @@ ScanSpeak highlights the letters of the alphabet one at a time. When the highlig
 - Pressing a key is not reliable for them. ScanSpeak needs exactly one deliberate press per choice, with timing that is right for the person. (If your switch can send a space-bar key press, it should work, but this has not been tried with real switches.)
 - You need to communicate quickly. Scanning is slow by nature (see *Speed*).
 - You need a language other than English, numbers, punctuation, saved phrases, or pre-written quick messages. None of these exist yet.
-- You need an installer, support, or a device that has been clinically validated.
+- You need professional support or a device that has been clinically validated.
 
 ---
 
@@ -98,16 +102,29 @@ Plain scanning visits items in order, so letters near the end of the alphabet ta
 
 - A **Windows** PC (developed and tested on Windows 11; other systems are untested).
 - One key or switch that sends a **space bar** press.
-- For setup: **Node.js** installed. There is not yet a ready-made installer.
+- To run the downloaded app, nothing else. (Node.js is only needed to run from source.)
 
-## Getting started
+## Download
+
+Get the latest Windows version from the **[Releases page](https://github.com/obiwan314/scanspeak/releases/latest)**:
+
+- **`ScanSpeak-Setup-x.y.z.exe`**: a normal installer (Start menu entry, can be uninstalled).
+- **`ScanSpeak-x.y.z-portable.exe`**: a single file that runs without installing, handy for a shared computer or a USB stick.
+
+No Node.js is needed for either. Each file is about 80 MB.
+
+**Windows will probably warn you the first time.** ScanSpeak is not code-signed (certificates cost money each year), so Windows SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. The release notes list a SHA-256 checksum for each file so you can confirm your download is the one that was published (`Get-FileHash <file>` in PowerShell).
+
+## Getting started from source
+
+If you would rather run it from the source code, install [Node.js](https://nodejs.org) and then:
 
 ```
 npm install
 npm start
 ```
 
-Then press **Run** (or the right arrow) and use the space bar to choose letters.
+Press **Run** (or the right arrow) and use the space bar to choose letters. To build the Windows installer and portable app yourself, run `npm run dist` (the files appear in `dist/`).
 
 ---
 
@@ -132,8 +149,9 @@ Then press **Run** (or the right arrow) and use the space bar to choose letters.
 | `main.js` | Electron startup |
 | `index.html`, `styles.css`, `renderer.js` | The interface and scanning logic |
 | `predict.js`, `words.js` | Word prediction and the built-in word list |
-| `tools/` | Test and build helpers (word list, icon, tests) |
+| `tools/` | Test and build helpers (word list, icon, screenshot, tests) |
 | `build/` | App icon |
+| `docs/` | README screenshot |
 
 ---
 
