@@ -1,0 +1,206 @@
+:root {
+  --blue: #1e90ff;
+  --blue-bright: #4db8ff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  color: var(--blue);
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+#toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #123;
+  background: #05080c;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px 14px;
+  flex-wrap: wrap;
+}
+
+#toolbar .settings { gap: 10px; }
+#toolbar .settings button {
+  padding: 4px 10px;
+  font-size: 13px;
+  border-width: 1px;
+}
+
+#toolbar button {
+  background: #000;
+  color: var(--blue-bright);
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#toolbar button:hover { background: #0a1a2c; }
+#toolbar button.active { background: var(--blue); color: #000; font-weight: bold; }
+
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.speed label { font-weight: bold; }
+.speed input[type=range] { width: 130px; accent-color: var(--blue); }
+#speed-readout { min-width: 60px; color: var(--blue-bright); }
+
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.voice label { font-weight: bold; }
+.voice select {
+  background: #000;
+  color: var(--blue-bright);
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 14px;
+  max-width: 200px;
+}
+
+.hint {
+  margin-left: auto;
+  font-size: 13px;
+  color: #3a6a99;
+}
+
+#word-line {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 40px 0;
+  border-bottom: 4px solid var(--blue);
+  font-size: 80px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  color: var(--blue-bright);
+  white-space: pre;
+  overflow: hidden;
+}
+
+#cursor {
+  display: inline-block;
+  width: 4px;
+  height: 64px;
+  margin-left: 6px;
+  background: var(--blue);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Row of predicted words; keeps its height when empty so nothing jumps. */
+#suggestions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  margin: 12px 40px 0;
+  overflow: hidden;
+}
+
+.suggestion {
+  font-size: clamp(20px, 3vw, 34px);
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--blue-bright);
+  padding: 2px 18px;
+  border: 2px solid #1b4a7a;
+  border-radius: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.suggestion:hover { background: rgba(77, 184, 255, 0.14); }
+.suggestion:active { background: rgba(77, 184, 255, 0.4); }
+.suggestion.current {
+  background: rgba(77, 184, 255, 0.28);
+  border-color: var(--blue-bright);
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.12em;
+}
+
+/* Whatever space is left under the suggestions; the grid sizes itself to fit it. */
+#letters {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+#grid {
+  /* Letter size follows the available space so 6 rows of up to 5 letters always fit. */
+  --size: clamp(24px, min((100cqh - 30px) / 8.4, (100cqw - 80px) / 6.5), 64px);
+  --w: calc(var(--size) * 1.25);
+  --gap: calc(var(--size) * 0.2);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: var(--gap);
+  width: 100%;
+  /* Never more than 5 letters per row: 5 letters + 4 gaps. */
+  max-width: calc(5 * var(--w) + 4 * var(--gap) + 2px);
+}
+
+.letter {
+  width: var(--w);
+  text-align: center;
+  font-size: var(--size);
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--blue-bright);
+  text-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+/* Letters that cannot continue any known word are skipped by the scan (still clickable). */
+.letter.dim { opacity: 0.3; }
+
+.letter:hover {
+  background: rgba(77, 184, 255, 0.14);
+}
+
+.letter:active {
+  background: rgba(77, 184, 255, 0.4);
+}
+
+.letter.current {
+  background: rgba(77, 184, 255, 0.28);
+  border-radius: 10px;
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.12em;
+}

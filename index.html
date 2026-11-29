@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>ScanSpeak</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="toolbar">
+    <div class="bar-row">
+      <button id="run-btn" tabindex="-1">▶ Run</button>
+      <div class="speed">
+        <label for="speed">Speed</label>
+        <span class="speed-label">Slow</span>
+        <input id="speed" type="range" min="1" max="10" step="1" value="4" tabindex="-1">
+        <span class="speed-label">Fast</span>
+        <span id="speed-readout"></span>
+      </div>
+      <button id="back-btn" tabindex="-1" title="Backspace">⌫ Delete letter</button>
+      <button id="clear-btn" tabindex="-1" title="Enter">✕ Clear word</button>
+      <button id="speak-btn" tabindex="-1" title="/ key">🔊 Speak</button>
+      <div class="voice">
+        <label for="voice">Voice</label>
+        <select id="voice" tabindex="-1"></select>
+      </div>
+    </div>
+    <div class="bar-row settings">
+      <button data-setting="predict" tabindex="-1" title="Suggest words as you spell and learn the words you use"></button>
+      <button data-setting="first" tabindex="-1" title="Whether suggestions are scanned before or after the letters"></button>
+      <button data-setting="skip" tabindex="-1" title="Skip letters that cannot continue a known word (they can still be clicked)"></button>
+      <button data-setting="sayPick" tabindex="-1" title="Speak a suggested word as soon as it is picked"></button>
+      <button id="forget-btn" tabindex="-1" title="Erase everything learned from your use">Forget learned words</button>
+      <span class="hint">Space = choose · Backspace = delete · Enter = clear · ↑/↓ = speed · → = run · ← = stop · / = speak</span>
+    </div>
+  </header>
+
+  <section id="word-line" aria-live="polite">
+    <span id="word"></span><span id="cursor"></span>
+  </section>
+
+  <section id="suggestions" aria-label="Word suggestions"></section>
+
+  <main id="letters"><div id="grid"></div></main>
+
+  <script src="words.js"></script>
+  <script src="predict.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

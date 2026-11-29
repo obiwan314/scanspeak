@@ -1,0 +1,14 @@
+{
+  "name": "scanspeak",
+  "version": "1.0.0",
+  "description": "Letter-scanning communication aid: select letters with the space bar to form words.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "license": "MIT",
+  "author": "William Reichardt",
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
