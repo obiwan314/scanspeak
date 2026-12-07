@@ -323,7 +323,11 @@
         break;
       case ' ':
         e.preventDefault();
-        if (!e.repeat) selectCurrent();
+        if (e.repeat) break;
+        // While scanning, Space chooses the highlighted item. When scanning is
+        // stopped it types a space, as on a normal keyboard.
+        if (running) selectCurrent();
+        else addChar(SPACE_KEY);
         break;
       case 'Backspace':
         e.preventDefault();
@@ -331,7 +335,11 @@
         break;
       case 'Enter':
         e.preventDefault();
-        if (!e.repeat) clearWord();
+        // Say the finished text, then clear it to start the next one.
+        if (!e.repeat) {
+          speakWord();
+          clearWord();
+        }
         break;
       case 'ArrowUp':
         e.preventDefault();
@@ -349,6 +357,13 @@
         e.preventDefault();
         if (running) stop();
         break;
+      default:
+        // Typing a letter adds it directly, like clicking it. Shortcuts such as
+        // Ctrl+R are left alone, and a held-down key is not repeated.
+        if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.altKey && !e.metaKey) {
+          e.preventDefault();
+          if (!e.repeat) addChar(e.key.toUpperCase());
+        }
     }
   });
   // Prevent a focused control from being "clicked" by Space on key release.

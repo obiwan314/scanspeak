@@ -49,6 +49,7 @@ A black window with large bright blue letters, designed to be easy to see:
 - Press the **space bar** when the item you want is highlighted. It is added to the word, and the highlight starts again from the beginning.
 - Choose the **`_`** at the end to add a space between words.
 - You can also **click** any letter or suggestion with a mouse, which is useful for a helper or a person who can point but not type.
+- Or just **type on the keyboard**. Pressing a letter key (A to Z, either case) adds that letter straight away, with or without Run. This suits a helper, or a person who can type slowly but wants prediction and speech. Typed letters work with word prediction exactly like scanned ones. Held-down keys do not repeat, and shortcuts such as Ctrl+C are ignored.
 
 ### Speed
 
@@ -58,9 +59,10 @@ A black window with large bright blue letters, designed to be easy to see:
 
 | Key | Action |
 |---|---|
-| **Space** | Choose the highlighted item |
+| **A to Z** | Type that letter (works whether or not scanning is running) |
+| **Space** | While scanning: choose the highlighted item. When scanning is stopped: type a space |
 | **Backspace** | Remove the last letter |
-| **Enter** | Clear the whole word and start fresh (there is no "are you sure?") |
+| **Enter** | Speak the word aloud, then clear it and start fresh (there is no "are you sure?") |
 | **/** | Speak the current text aloud |
 | **→ / ←** | Start / stop the scanning |
 | **↑ / ↓** | Faster / slower |
@@ -72,7 +74,7 @@ The same actions are available as buttons on screen.
 - Uses the **voices already installed on Windows**, so it works offline.
 - Choose the voice from the drop-down; your choice is remembered. More voices can be added in Windows Settings (Time & language, then Speech).
 - Windows voices sound somewhat robotic. There is no cloud or "natural" voice option.
-- Nothing is spoken automatically; the word is spoken when you press **/** (or click Speak). Optionally, a suggested word can be spoken the moment it is picked.
+- Nothing is spoken automatically. The word is spoken when you press **Enter** (which then clears it for the next one), or when you press **/** or click Speak to hear it without clearing. Optionally, a suggested word can be spoken the moment it is picked.
 
 ### Word prediction (optional, on by default)
 
@@ -135,7 +137,7 @@ Press **Run** (or the right arrow) and use the space bar to choose letters. To b
 - One user profile; learned words are shared by everyone who uses the app on that computer account.
 - Colours and letter size are fixed (the letters scale with the window).
 - No support for eye tracking, head tracking, or switch-specific features such as auto-calibration or two-switch scanning.
-- Enter clears the word immediately, so an accidental press loses the text.
+- Enter clears the word immediately (after speaking it), so an accidental press loses the text.
 - Prototype: not tested with end users.
 
 ---

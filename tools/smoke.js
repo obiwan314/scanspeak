@@ -17,7 +17,13 @@ app.whenReady().then(async () => {
   });
   await win.loadFile(path.join(__dirname, '..', 'index.html'));
   const js = (code) => win.webContents.executeJavaScript(code);
-  const key = (k) => js(`document.dispatchEvent(new KeyboardEvent('keydown',{key:${JSON.stringify(k)},bubbles:true}))`);
+  // Record what would be spoken instead of making noise during the test.
+  await js(`window.__spoken = [];
+    speechSynthesis.cancel = () => {};
+    speechSynthesis.speak = (u) => { window.__spoken.push(u.text); };
+    true;`);
+  const spoken = () => js('window.__spoken.slice()');
+  const key = (k, opts = {}) => js(`document.dispatchEvent(new KeyboardEvent('keydown',${JSON.stringify({ key: k, bubbles: true, ...opts })}))`);
   const state = () => js(`({
     word: document.getElementById('word').textContent,
     sugg: [...document.querySelectorAll('.suggestion')].map(e => e.textContent),
@@ -30,6 +36,39 @@ app.whenReady().then(async () => {
   const check = (name, cond, extra) => { out[name] = cond ? 'ok' : 'FAIL ' + JSON.stringify(extra); if (!cond) fail.push(name); };
 
   try {
+    // Physical keyboard: letters (either case) type, Space types a space while stopped.
+    await key('h'); await key('E'); await key(' '); await key('l');
+    let k = await state();
+    check('typed letters + space when stopped', k.word === 'HE L', k);
+    await key('x', { ctrlKey: true });
+    await key('x', { altKey: true });
+    await key('x', { metaKey: true });
+    await key('x', { repeat: true });
+    await key('1'); await key('F5');
+    k = await state();
+    check('modifiers, held keys, non-letters ignored', k.word === 'HE L', k);
+    await key('Enter');
+    k = await state();
+    check('enter clears typed word', k.word === '', k);
+    check('enter speaks the word before clearing it', JSON.stringify(await spoken()) === '["he l"]', await spoken());
+    await key('Enter'); // nothing to say when the word is empty
+    check('enter on empty word speaks nothing', (await spoken()).length === 1, await spoken());
+    await key('Enter', { repeat: true });
+    await key('h'); await key('i');
+    await key('Enter', { repeat: true });
+    check('held enter does nothing', (await state()).word === 'HI' && (await spoken()).length === 1, await state());
+    await key('Enter');
+    check('enter speaks again', (await spoken()).length === 2 && (await spoken())[1] === 'hi', await spoken());
+
+    // While scanning, Space still chooses the highlighted item (not a typed space).
+    await key('ArrowRight');
+    await key('a');
+    await key(' ');
+    k = await state();
+    check('typing while scanning restarts scan; space chooses', k.word.length === 2 && k.word[0] === 'A' && k.word[1] !== ' ', k);
+    await key('ArrowLeft');
+    await key('Enter');
+
     // Clicking letters adds them and produces suggestions.
     for (const c of ['H', 'E', 'L']) await click(c);
     let s = await state();

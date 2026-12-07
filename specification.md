@@ -20,3 +20,10 @@ Each letter (and the underscore space) can also be clicked with the mouse to add
 - The app learns from the user: finished words are remembered (when a space is added, or when Enter clears the word), saved locally between sessions, and ranked above the built-in list. Learned words are offered from the first letter. Backspace over a space un-learns that word. A "Forget learned words" button erases everything learned.
 - Next-word prediction: after a space (or at the start of a sentence) the suggestions show the words that most often followed the previous word in the user's own history.
 - All prediction can be switched off with the "Prediction" setting, which also stops learning.
+
+## Version 1.1: keyboard input
+
+- The letters can also be typed on the physical keyboard, in addition to scanning and clicking. Pressing A to Z (either case) adds that letter to the word immediately, whether or not run mode is active, and works with word prediction and learning like any other input.
+- Space still chooses the highlighted item while scanning is running. When scanning is stopped, Space types a space.
+- Held-down keys do not repeat, and key combinations using Ctrl, Alt or the Windows key are ignored.
+- The Enter key speaks the formed word aloud before clearing it. The Clear word button, and the / key and Speak button, are unchanged: the button clears without speaking, and / or Speak speaks without clearing.
